@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>Playlist Studio — M3U Editor</title>
+<style>
+:root{color-scheme:dark;--bg:#080e18;--surface:#101b2b;--surface2:#142338;--surface3:#0b1523;--line:#2a4059;--line2:#3b5875;--text:#f3f7fc;--muted:#a2b2c6;--accent:#38c7b2;--accent2:#159b91;--blue:#4c9eff;--danger:#ff7187;--success:#65dfb5}
+*{box-sizing:border-box;border-radius:0!important}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 12% 0%,#142b3b 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#12243a 0,transparent 34%),var(--bg);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{width:min(1160px,calc(100% - 44px));margin:0 auto;padding:34px 0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 26px;margin-bottom:28px;border-bottom:1px solid #31465c}
+.brand{display:flex;align-items:center;gap:16px}.mark{width:58px;height:58px;display:grid;place-items:center;color:#06151b;background:linear-gradient(145deg,#6ce6d5,#20b9a8);font-size:25px;font-weight:950;box-shadow:0 10px 30px #20b9a833}.brand h1{margin:0;font-size:29px;line-height:1.15;letter-spacing:-1px;font-weight:900}.brand p{margin:7px 0 0;color:#8fa8bd;font-size:12px;letter-spacing:2px;font-weight:850}
+.pill{display:flex;align-items:center;gap:11px;padding:10px 17px;border:1px solid #3c6072;background:#102635;color:#b7cbd8;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:1.2px}.pill strong{font-size:27px;line-height:1;color:#6ce6d5;font-weight:950}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.panel{position:relative;overflow:hidden;padding:23px;background:linear-gradient(145deg,#14263a,#101b2b 72%);border:1px solid #304962;box-shadow:0 18px 42px #0004}.panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#53dec9,#3187c9)}
+.panel-head{display:flex;align-items:center;gap:14px;margin-bottom:21px}.step{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #427080;background:#183747;color:#72e5d5;font-size:14px;font-weight:950}.panel h3{margin:0;font-size:21px;line-height:1.2;font-weight:900;letter-spacing:-.4px}.hint{margin-top:5px;color:var(--muted);font-size:14px;font-weight:600}
+.upload-line{display:flex;align-items:stretch;gap:11px}.file-wrap{display:flex;align-items:center;flex:1;min-width:0;padding:9px 12px;background:#091522;border:1px solid #3a526b}.file-wrap input{width:100%;min-width:0;color:#b9c9d9;font-family:inherit;font-size:14px;font-weight:600}input[type=file]::file-selector-button{padding:10px 13px;margin-right:10px;border:1px solid #4b7186;background:#1b3949;color:#eaf8f8;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:8px;min-width:0}.field.full{grid-column:1/-1}label{font-size:12px;color:#a9c1d0;font-weight:900;letter-spacing:1.15px}
+input[type=text],input[type=url],input[type=search]{width:100%;min-width:0;padding:14px 15px;border:1px solid #38516a;background:#091522;color:var(--text);font-family:inherit;font-size:15px;font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}input:focus{border-color:#4bd8c5;background:#0c1b29;box-shadow:0 0 0 3px #38c7b21c}input::placeholder{color:#71869c;font-weight:500}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-width:132px;min-height:56px;padding:0 22px;border:1px solid transparent;text-align:center;white-space:nowrap;line-height:1.1;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:.1px;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s,border-color .18s}.btn svg{width:21px;height:21px;flex:0 0 21px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 1px 1px #0002)}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:translateY(0)}.btn:focus-visible{outline:2px solid #7de9dc;outline-offset:3px}.btn.primary{color:#041b1a;background:linear-gradient(115deg,#75ead9,#32c7b4 58%,#20a99f);border-color:#72e6d5;box-shadow:0 8px 22px #20b9a83a,inset 0 1px #ffffff55}.btn.primary:hover{box-shadow:0 12px 28px #20b9a855}.btn.dark{color:#eaf4ff;background:linear-gradient(135deg,#263f58,#1a3046);border-color:#4b6680;box-shadow:inset 0 1px #ffffff12}.btn.outline{color:#c5f7ef;background:#102a35;border-color:#3b7d7a}.btn.remove{color:#ffd4dc;background:linear-gradient(135deg,#492635,#321b2b);border-color:#985267;box-shadow:inset 0 1px #ffffff12}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{min-height:18px;margin-top:12px;color:var(--success);font-size:13px;font-weight:750}
+.status:empty{display:none}.library-tools{display:flex;align-items:center;justify-content:flex-end;margin:34px 0 14px}.search{width:min(360px,100%)}.search input{padding:13px 15px}.library-empty{display:flex;flex-direction:column;gap:14px;padding:24px 18px;text-align:center;color:#a5b8ca;background:#101e2e;border:1px dashed #49637c}.library-empty .search{width:min(420px,100%);margin:0 auto}.library-empty .empty{padding:8px 0 4px;border:0;background:transparent}
+.show-list{display:grid;grid-template-columns:1fr;gap:11px}.show{display:flex;align-items:center;gap:17px;min-width:0;min-height:145px;padding:14px;border:1px solid #2e465e;background:linear-gradient(110deg,#15273a,#101c2c 70%);box-shadow:0 8px 20px #0002;transition:border-color .18s,transform .18s,background .18s}.show:hover{border-color:#4c7e8b;background:linear-gradient(110deg,#1a3043,#122235);transform:translateX(2px)}.poster{width:88px;height:118px;flex:0 0 88px;object-fit:cover;background:#1b3448;border:1px solid #3a586d}.poster-fallback{display:grid;place-items:center;color:#80dacc;font-size:25px;background:linear-gradient(145deg,#25495a,#14283a)}
+.info{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start}.name{margin:0 0 7px;color:#f3f8fc;font-size:19px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}.url{max-width:100%;color:#9db2c7;font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;word-break:break-all;max-height:39px;overflow:hidden}.card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn.mini{min-width:116px;min-height:46px;padding:0 15px;font-size:15px;font-weight:900}.btn.mini svg{width:19px;height:19px;flex-basis:19px}
+.empty{grid-column:1/-1;padding:38px 18px;text-align:center;color:#a5b8ca;background:#101e2e;border:1px dashed #49637c;font-size:14px;font-weight:600}.empty b{display:block;margin-bottom:6px;color:#f1f7fd;font-size:18px;font-weight:900}
+.export{display:flex;align-items:center;justify-content:flex-end;gap:0}.export b{font-size:19px!important;font-weight:900!important}.export p{margin:5px 0 0;color:var(--muted);font-size:14px;font-weight:600}.export-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}.export-actions .btn{flex:1;min-width:158px;min-height:58px}.panel[style*="margin-top"]{margin-top:18px!important}
+@media(max-width:760px){main{width:calc(100% - 28px);padding:22px 0 22px}.layout{grid-template-columns:1fr;gap:14px}.panel{padding:19px}.library-tools{margin-top:27px}.show{min-height:132px}.poster{width:82px;height:110px;flex-basis:82px}}
+@media(max-width:480px){main{width:calc(100% - 22px);padding-top:17px}header{gap:10px;padding-bottom:19px;margin-bottom:19px}.brand{gap:11px}.mark{width:45px;height:45px;font-size:20px}.brand h1{font-size:22px}.brand p{font-size:9px;letter-spacing:1.2px}.pill{gap:7px;padding:8px 10px;font-size:9px;letter-spacing:.7px}.pill strong{font-size:22px}.panel{padding:16px}.panel-head{gap:11px;margin-bottom:17px}.step{width:37px;height:37px;flex-basis:37px}.panel h3{font-size:19px}.hint{font-size:13px}.upload-line{gap:8px}.upload-line .btn{min-width:94px;padding:0 11px}.file-wrap{padding:7px}.file-wrap input{font-size:12px}.file-wrap input::file-selector-button{padding:9px 8px;margin-right:5px;font-size:11px}.fields{grid-template-columns:1fr;gap:13px}.field.full{grid-column:auto}input[type=text],input[type=url],input[type=search]{padding:13px;font-size:14px}.btn{min-height:54px;padding:0 15px;font-size:16px;gap:9px}.btn svg{width:20px;height:20px;flex-basis:20px}.actions .btn{width:100%}.library-tools{justify-content:stretch}.search{width:100%}.show{gap:12px;padding:11px;min-height:122px}.poster{width:74px;height:100px;flex-basis:74px}.name{font-size:17px}.url{font-size:11px}.card-actions{gap:7px;margin-top:10px}.btn.mini{min-width:104px;min-height:44px;padding:0 11px;font-size:14px;gap:8px}.btn.mini svg{width:18px;height:18px;flex-basis:18px}.export{align-items:stretch;flex-direction:column;gap:15px}.export-actions{width:100%}.export-actions .btn{flex:1;min-width:0;min-height:56px}.export b{font-size:18px!important}.export p{font-size:13px}.status{font-size:12px}}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><div class="mark">▶</div><div><h1>Playlist Studio</h1><p>M3U EDITOR&nbsp; / &nbsp;MANAGE YOUR LIBRARY</p></div></div>
+ <div class="pill"><strong id="total">0</strong> shows</div>
+</header>
+
+
+<div class="layout">
+ <section class="panel">
+  <div class="panel-head"><div class="step">01</div><div><h3>Import playlist</h3><div class="hint">Load an existing .m3u or .m3u8 file</div></div></div>
+  <div class="upload-line"><div class="file-wrap"><input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"></div><button class="btn primary" id="loadBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"/></svg><span>Import</span></button></div>
+  <div class="status" id="uploadStatus" role="status"></div>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div class="step">02</div><div><h3 id="formHeading">Add a channel</h3><div class="hint" id="formHint">Enter details for a new playlist item</div></div></div>
+  <form id="addForm"><div class="fields">
+   <div class="field full"><label for="showName">CHANNEL NAME</label><input id="showName" type="text" placeholder="e.g. Discovery HD" required></div>
+   <div class="field"><label for="posterUrl">POSTER URL</label><input id="posterUrl" type="url" placeholder="https://..."></div>
+   <div class="field"><label for="videoUrl">VIDEO LINK</label><input id="videoUrl" type="url" placeholder="https://..." required></div>
+  </div><div class="actions"><button class="btn primary" id="saveChannelBtn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to playlist</span></button><button class="btn dark" id="cancelEditBtn" type="button" hidden>Cancel edit</button></div></form>
+ </section>
+</div>
+
+<div class="library-tools" id="libraryTools"><div class="search"><input id="search" type="search" placeholder="⌕  Search channels" aria-label="Search channels"></div></div>
+<section class="show-list" id="shows" aria-live="polite"><div class="library-empty"><div class="empty"><b>Your library is empty</b>Import an M3U file or add your first channel above.</div></div></section>
+
+<section class="panel" style="margin-top:15px">
+ <div class="panel-head"><div class="step">03</div><div><h3>Export playlist</h3><div class="hint">Ready to use in your preferred player</div></div></div>
+ <div class="export"><div class="export-actions"><button class="btn dark" id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy M3U</span></button><button class="btn primary" id="downloadBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg><span>Download</span></button></div></div>
+ <div class="status" id="exportStatus" role="status"></div>
+</section>
+</main>
+<script>
+const shows=[];let editingIndex=null;const $=id=>document.getElementById(id);
+function startEdit(index){const show=shows[index];if(!show)return;editingIndex=index;$('showName').value=show.name;$('posterUrl').value=show.poster||'';$('videoUrl').value=show.url;$('formHeading').textContent='Edit channel';$('formHint').textContent='Update this channel and save your changes';$('saveChannelBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Save changes</span>';$('cancelEditBtn').hidden=false;$('addForm').scrollIntoView({behavior:'smooth',block:'center'});$('showName').focus({preventScroll:true});}
+function cancelEdit(){editingIndex=null;$('addForm').reset();$('formHeading').textContent='Add a channel';$('formHint').textContent='Enter details for a new playlist item';$('saveChannelBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to playlist</span>';$('cancelEditBtn').hidden=true;}
+function updateCount(){ $('total').textContent=shows.length; }
+function render(){
+ updateCount();const root=$('shows'),q=$('search').value.trim().toLowerCase();root.replaceChildren();$('libraryTools').style.display=shows.length?'flex':'none';
+ const filtered=shows.map((s,i)=>({...s,_i:i})).filter(s=>s.name.toLowerCase().includes(q)||s.url.toLowerCase().includes(q));
+ if(!filtered.length){
+  const wrap=document.createElement('div');wrap.className='library-empty';
+  if(!shows.length){
+   const searchBox=document.createElement('div');searchBox.className='search';
+   const searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder='⌕  Search channels';searchInput.setAttribute('aria-label','Search channels');searchInput.value=q;searchInput.addEventListener('input',e=>{$('search').value=e.target.value;render()});searchBox.append(searchInput);wrap.append(searchBox);
+  }
+  const e=document.createElement('div');e.className='empty';
+  e.innerHTML=shows.length?'<b>No matches found</b>Try another channel name or stream URL.':'<b>Your library is empty</b>Import an M3U file or add your first channel above.';
+  wrap.append(e);root.append(wrap);return
+ }
+ filtered.forEach(show=>{
+  const card=document.createElement('article');card.className='show';
+  if(show.poster){const img=document.createElement('img');img.className='poster';img.alt='Poster for '+show.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=show.poster;img.onerror=()=>{const f=document.createElement('div');f.className='poster poster-fallback';f.textContent='▶';img.replaceWith(f)};card.append(img)}
+  else{const f=document.createElement('div');f.className='poster poster-fallback';f.textContent='▶';card.append(f)}
+  const info=document.createElement('div');info.className='info';
+  const name=document.createElement('div');name.className='name';name.textContent=show.name;
+  const url=document.createElement('div');url.className='url';url.textContent=show.url;url.title=show.url;
+  const actions=document.createElement('div');actions.className='card-actions';
+  const edit=document.createElement('button');edit.className='btn dark mini';edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg><span>Edit</span>';edit.onclick=()=>startEdit(show._i);
+  const del=document.createElement('button');del.className='btn remove mini';del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>Delete</span>';del.onclick=()=>{shows.splice(show._i,1);if(editingIndex===show._i)cancelEdit();else if(editingIndex!==null&&show._i<editingIndex)editingIndex--;render()};
+  actions.append(edit,del);info.append(name,url,actions);card.append(info);root.append(card);
+ });
+}
+function attr(header,key){
+ const match=header.match(new RegExp(key+'="([^"]*)"','i'));
+ return match ? match[1].trim() : '';
+}
+function parseM3U(content){
+ const lines=content.replace(/^\uFEFF/,'').split(/\r?\n/);const out=[];let current=null;
+ for(const raw of lines){const line=raw.trim();if(!line)continue;
+  if(line.toUpperCase().startsWith('#EXTINF')){
+   const comma=line.indexOf(',');const header=comma<0?line:line.slice(0,comma);const display=comma<0?'':line.slice(comma+1).trim();
+   current={name:display||attr(header,'tvg-name')||'Untitled',poster:attr(header,'tvg-logo')||attr(header,'logo'),url:''};
+  }else if(!line.startsWith('#')&&current){current.url=line;out.push(current);current=null}
+ }
+ return out;
+}
+$('loadBtn').addEventListener('click',async()=>{
+ const file=$('playlistFile').files[0];if(!file){$('uploadStatus').textContent='Select an M3U or M3U8 file first.';return}
+ try{const entries=parseM3U(await file.text());if(!entries.length){$('uploadStatus').textContent='No valid #EXTINF entries with stream links found.';return}
+ shows.push(...entries);render();const missing=entries.filter(x=>!x.poster).length;
+ $('uploadStatus').textContent=`Imported ${entries.length} channels${missing?` · ${missing} have no poster URL`:''}.`;
+ }catch(e){$('uploadStatus').textContent='Unable to read this playlist file.'}
+});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const name=$('showName').value.trim(),poster=$('posterUrl').value.trim(),url=$('videoUrl').value.trim();if(!name||!url)return;if(editingIndex!==null){shows[editingIndex]={name,poster,url};cancelEdit();}else{shows.push({name,poster,url});e.target.reset();}$('uploadStatus').textContent='';render();$('showName').focus()});
+$('cancelEditBtn').addEventListener('click',cancelEdit);
+$('search').addEventListener('input',render);
+function makeM3U(){return '#EXTM3U\n'+shows.map(s=>{const name=s.name.replace(/[\r\n,]/g,' ').trim()||'Untitled';const poster=s.poster.replace(/["\r\n]/g,'');const url=s.url.replace(/[\r\n]/g,'');return `#EXTINF:-1 tvg-logo="${poster}",${name}\n${url}`}).join('\n')+(shows.length?'\n':'')}
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(makeM3U());$('exportStatus').textContent='Playlist copied to clipboard.'}catch(e){$('exportStatus').textContent='Clipboard permission unavailable. Please use Download.'}};
+$('downloadBtn').onclick=()=>{const blob=new Blob([makeM3U()],{type:'audio/x-mpegurl;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='playlist.m3u';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);$('exportStatus').textContent='Your playlist download has started.'};
+render();
+</script>
+</body></html>
